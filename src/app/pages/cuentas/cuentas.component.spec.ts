@@ -1,23 +1,31 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { FormBuilder } from '@angular/forms';
+import { of } from 'rxjs';
 import { CuentasComponent } from './cuentas.component';
 
 describe('CuentasComponent', () => {
-  let component: CuentasComponent;
-  let fixture: ComponentFixture<CuentasComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [CuentasComponent]
-    })
-    .compileComponents();
-    
-    fixture = TestBed.createComponent(CuentasComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+
+    const mockCuentasApi = {
+      list: jest.fn().mockReturnValue(of([])),
+      create: jest.fn().mockReturnValue(of({})),
+      update: jest.fn().mockReturnValue(of({})),
+      remove: jest.fn().mockReturnValue(of({}))
+    } as any;
+
+    const mockClientesApi = {
+      list: jest.fn().mockReturnValue(of([]))
+    } as any;
+
+    const fb = new FormBuilder();
+
+    const comp = new CuentasComponent(
+      mockCuentasApi,
+      mockClientesApi,
+      fb
+    );
+
+    expect(comp).toBeTruthy();
   });
+
 });

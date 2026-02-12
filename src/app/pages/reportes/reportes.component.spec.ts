@@ -1,23 +1,19 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { FormBuilder } from '@angular/forms';
 import { ReportesComponent } from './reportes.component';
 
 describe('ReportesComponent', () => {
-  let component: ReportesComponent;
-  let fixture: ComponentFixture<ReportesComponent>;
+  it('consultar() no debe llamar API si form inválido', () => {
+    const mockClientes = { list: jest.fn() } as any;
+    const mockReportes = { getReporte: jest.fn() } as any;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [ReportesComponent]
-    })
-    .compileComponents();
-    
-    fixture = TestBed.createComponent(ReportesComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+    const fb = new FormBuilder();
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    const comp = new ReportesComponent(fb, mockClientes, mockReportes);
+
+    comp.form.patchValue({ clienteId: null, fechaInicio: '', fechaFin: '' });
+    comp.consultar();
+
+    expect(mockReportes.getReporte).not.toHaveBeenCalled();
   });
 });

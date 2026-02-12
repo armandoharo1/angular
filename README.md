@@ -1,6 +1,8 @@
-# 🏦 Devsu Bank - Frontend
+# 🏦 Devsu Bank - FrontEnd
 
-Aplicación Frontend desarrollada en **Angular 17 (Standalone Components)** como parte del proyecto FullStack (Java/Angular).
+Aplicación frontEnd desarrollada en Angular 17 utilizando Standalone Components y Lazy Loading, como parte de una arquitectura FullStack basada en Spring Boot (Java 17) y Angular.
+
+El proyecto implementa una estructura modular por capas, consumo de APIs REST mediante HttpClient, formularios reactivos con validaciones, manejo de errores HTTP y generación de reportes con descarga de PDF, siguiendo principios de Clean Code y Separation of Concerns
 
 Permite la gestión completa de:
 
@@ -45,6 +47,37 @@ src/app/
 ├── app.routes.ts
 ```
 
+# Diagrama de Arquitectura  FrontEnd
+```bash
+🌐 Usuario / Browser
+      │
+      ▼
+🚀 [Angular Router] ---- (Gestión de rutas)
+      │
+      ▼
+🖼️ [LayoutComponent] --- (Sidebar, Navbar, Footer)
+      │
+      ▼
+📂 [Pages] (Lazy Loading activado ⚡)
+      ├── 👥 Clientes
+      ├── 💰 Cuentas
+      ├── 💸 Movimientos
+      └── 📊 Reportes
+      │
+      ▼
+⚙️ [Core Layer]
+      ├── 📡 Services (HttpClient / API Calls)
+      └── 📄 Models (Interfaces & DTOs)
+      │
+      ▼
+🔗 [Proxy Configuration] (proxy.conf.json)
+      │
+      ▼
+🍃 [Spring Boot API] (RESTful Backend)
+
+```
+
+
 # Principios aplicados
 ```bash
 ✔ Clean Code  
@@ -79,6 +112,14 @@ http://localhost:4200
  http://localhost:8080
 ```
 El proxy /api está configurado en proxy.conf.json.
+
+
+## 2️⃣ Ejecutar los Test
+
+```bash
+npm start
+npm run test:coverage
+```
 # 📡 Endpoints Consumidos
 ```
 
