@@ -1,27 +1,195 @@
-# FrontEnd
+# 🏦 Devsu Bank - Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Aplicación Frontend desarrollada en **Angular 17 (Standalone Components)** como parte del proyecto FullStack (Java/Angular).
 
-## Development server
+Permite la gestión completa de:
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- 👤 Clientes
+- 💳 Cuentas
+- 💰 Movimientos
+- 📊 Reporte de Estado de Cuenta (incluye descarga PDF)
 
-## Code scaffolding
+---
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+# 🚀 Stack Tecnológico
 
-## Build
+- Angular 17 (Standalone + Lazy Loading)
+- TypeScript
+- Standalone Components
+- Lazy Loading con `loadComponent()`
+- Reactive Forms
+- HttpClient
+- CSS puro (sin frameworks UI)
+- Proxy para integración backend
+- Arquitectura modular por capas
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+---
 
-## Running unit tests
+# 📦 Arquitectura
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+El proyecto sigue una separación  por capas:
+```text
+src/app/
+├── core/
+│ ├── models/
+│ ├── services/
+│
+├── pages/
+│ ├── clientes/
+│ ├── cuentas/
+│ ├── movimientos/
+│ ├── reportes/
+│
+├── layout/
+│
+├── app.routes.ts
+```
 
-## Running end-to-end tests
+# Principios aplicados
+```bash
+✔ Clean Code  
+✔ Single Responsibility  
+✔ Separation of Concerns  
+✔ Lazy Loading  
+✔ Standalone Components  
+✔ Validaciones reactivas  
+✔ Manejo de errores HTTP 
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+#  Configuración y Ejecución
 
-## Further help
+## 1️⃣ Instalar dependencias
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+npm install
+```
+
+## 2️⃣ Ejecutar aplicación
+
+```bash
+npm start
+```
+La aplicación estará disponible en:
+
+``` link
+http://localhost:4200
+```
+⚠️ El backend debe estar ejecutándose en:
+```
+ http://localhost:8080
+```
+El proxy /api está configurado en proxy.conf.json.
+# 📡 Endpoints Consumidos
+```
+
+| Módulo       | Método | Endpoint                               |
+| ------------ | ------ | -------------------------------------- |
+| Clientes     | GET    | /api/clientes                          |
+| Clientes     | POST   | /api/clientes                          |
+| Clientes     | PUT    | /api/clientes/{id}                     |
+| Clientes     | DELETE | /api/clientes/{id}                     |
+| Cuentas      | GET    | /api/cuentas                           |
+| Cuentas      | POST   | /api/cuentas                           |
+| Cuentas      | PUT    | /api/cuentas/{id}                      |
+| Cuentas      | DELETE | /api/cuentas/{id}                      |
+| Movimientos  | GET    | /api/movimientos/cuenta/{numeroCuenta} |
+| Movimientos  | POST   | /api/movimientos                       |
+| Movimientos  | PUT    | /api/movimientos/{id}                  |
+| Movimientos  | DELETE | /api/movimientos/{id}                  |
+| Reportes     | GET    | /api/clientes/{clienteId}/reportes     |
+| Reportes PDF | GET    | /api/clientes/{clienteId}/reportes/pdf |
+```
+
+
+# 🧪 Funcionalidades Implementadas
+👤 Clientes
+- Listado
+- Búsqueda rápida
+- Crear
+- Editar
+- Eliminar
+- Validaciones visuales
+- Manejo de errores backend
+
+💳 Cuentas
+
+- Listado
+- Búsqueda rápida
+- Crear cuenta
+- Editar cuenta
+- Eliminar cuenta
+
+💰 Movimientos
+
+- Filtrado por cuenta
+- Crear movimiento (CREDITO | DEBITO)
+- Edición con validación de fecha (requerida por backend)
+- Manejo correcto de valores BigDecimal
+- Normalización de LocalDate
+- Manejo de 400 Bad Request
+- Eliminación
+
+
+
+📊 Reporte Estado de Cuenta
+
+- Filtro por cliente
+- Rango de fechas
+- Totales calculados (Créditos y Débitos)
+- Visualización en tabla
+- Descarga PDF (Base64 > Blob > archivo descargable)
+
+
+
+## 📸 Capturas de Pantalla
+
+![Dashboard](./docs/screenshots/CRUD_Clientes.png) 
+![Dashboard](./docs/screenshots/CRUD_Cuentas.png) 
+![Dashboard](./docs/screenshots/CRUD_Movimientos.png) 
+![Dashboard](./docs/screenshots/Reportes.png) 
+
+
+# 🧠 Decisiones Técnicas
+- Se utilizó arquitectura standalone para reducir boilerplate.
+- Se implementó Lazy Loading por página.
+- Se manejaron errores 400 provenientes del backend.
+- Se respetaron los DTO del backend (BigDecimal, LocalDate).
+- Se implementó descarga segura de PDF desde base64.
+- No se utilizaron frameworks de estilos
+
+# 🔐 Validaciones
+- Formularios con ReactiveForms.
+- Validación de rango de fechas.
+- Validación de valor mínimo en movimientos.
+- Manejo de errores de negocio enviados por backend.
+
+# 📌 Consideraciones
+- El backend debe estar levantado previamente.
+- Se recomienda usar Node 18+.
+
+# 🏁 Estado del Proyecto
+✔ Implementación completa
+
+✔ CRUD funcional en todas las entidades
+
+✔ Reporte con generación PDF
+
+✔ Código limpio y estructurado
+
+# Mejoras Futuras
+- Unit Testing (Jest / Karma)
+- Manejo global de errores con interceptor
+- Guards de autenticación
+- Paginación en tablas
+- Filtros avanzados
+- Exportación CSV
+- Dckerización del frontend
+
+
+
+# ✍️ Autor
+
+| **Armando Haro** | Data Engineer • Backend Developer |
+| :--- | :--- |
+| **Tech Stack** | Java • Spring Boot • Microservices • Kafka • Python •  Pyspark • Azure • Databricks • AWS • Datio • Collibra • Data Factory • SQL • DBT
+| **GitHub** | [github.com/armandoharo1](https://github.com/armandoharo1) |
